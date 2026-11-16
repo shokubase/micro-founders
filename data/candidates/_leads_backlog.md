@@ -3,6 +3,39 @@
 Stage 1에서 잡혔지만 Stage 2 추출까지 못 간 리드. 다음 실행은 여기부터 시작한다.
 읽고 나면 후보 파일로 승격하거나 기각 사유를 적고 이 목록에서 제거할 것.
 
+## 2026-11-16 정기 리서치 — 세션 전체 네트워크 정책으로 Stage 2/3 진행 불가 (10주 연속)
+
+**이번 실행도 후보 큐를 건드리지 않았다.** `get_environment`로 확인한 현재 환경(`Default`,
+`network.type: limited`, `allowed_hosts: []`)이 지난주와 동일 — 패키지 매니저·MCP 서버만
+허용되고 연구 소스 호스트는 전부 비어 있다. 직접 재현:
+
+- `curl https://www.indiehackers.com/tech` → `CONNECT tunnel failed, response 403`
+  (에이전트 프록시: `connect_rejected`, "host is not allowed for this session")
+- `curl https://www.starterstory.com` → 동일 403 / `connect_rejected`
+- `WebFetch`로 `www.indiehackers.com`, 그리고 연구 소스가 아닌 임의 도메인
+  (`iamjohnellison.substack.com`)까지 시도 → 둘 다 `getaddrinfo ENOTFOUND` (허용 목록
+  밖 호스트는 DNS조차 안 풀림). **임의 도메인도 막히는 걸로 봐서 차단이 연구 소스
+  목록이 아니라 "허용 목록이 비어 있다" 그 자체다.**
+- `WebSearch`는 이번에도 정상 동작(서버사이드라 이 세션의 아웃바운드 프록시를 타지
+  않음) — 리드 발견은 가능하나 Stage 2(1차 출처 본문 추출)·Stage 3(판독)로 넘어갈
+  수단이 없다. 검색 결과 자체도 애그리게이터·요약 사이트 위주라 Stage 2 필수 규칙
+  (원문 1인칭 발화 확보)을 만족 못 함.
+
+이월 과제(wrestle-ai 관련은 이미 `merged`, shiftnex는 스코프 fail 확정)도 손대지
+않았다 — 재검증에 바로 이 차단된 1차 출처 경로가 필요하다. 신규 후보 0건.
+
+**10주 연속 100% 차단** (09-14~11-16, 허용 호스트 목록이 계속 비어 있음). 지난주
+`update_environment`로 직접 허용을 요청했으나 "스케줄 자동 실행엔 승인자가 없어
+거부됨"으로 확인된 구조적 한계라 이번 주는 재시도하지 않았다 — 반복해도 같은 결과만
+또 만들 뿐이다.
+
+**조치가 필요하다(반복 제안, 10회째):** 사람이 "Run now"로 이 스케줄을 직접 띄워
+환경 허용 승인 프롬프트에 응답하거나, claude.ai 환경 설정(`Default` 환경)에서
+`indiehackers.com`·`www.indiehackers.com`·`starterstory.com`·`www.starterstory.com`·
+`x.com`·`disquiet.io`·`trustmrr.com`를 허용 호스트로 직접 추가할 것. 그 전까지 이
+스케줄은 매주 신규 후보 0건으로 자원만 쓴다 — 계속 돌릴지, 환경을 고칠지,
+비활성화할지 결정이 필요하다.
+
 ## 2026-11-09 정기 리서치 — 세션 전체 네트워크 정책으로 Stage 2/3 진행 불가 (9주 연속)
 
 **이번 실행도 후보 큐를 건드리지 않았다.** 09-14부터 9회 연속 완전 동일 재현:
