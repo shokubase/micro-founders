@@ -3,6 +3,38 @@
 Stage 1에서 잡혔지만 Stage 2 추출까지 못 간 리드. 다음 실행은 여기부터 시작한다.
 읽고 나면 후보 파일로 승격하거나 기각 사유를 적고 이 목록에서 제거할 것.
 
+## 2026-11-23 정기 리서치 — 세션 전체 네트워크 정책으로 Stage 2/3 진행 불가 (11주 연속)
+
+**이번 실행도 후보 큐를 건드리지 않았다.** `get_environment`로 확인한 현재 환경(`Default`,
+`network.type: limited`, `allowed_hosts: []`)이 지난주와 동일. 직접 재현:
+
+- `curl`로 `www.indiehackers.com`·`www.starterstory.com`·`x.com`·`disquiet.io`·
+  `trustmrr.com` 5개 도메인 각각 테스트 — 전부 `CONNECT tunnel failed, response 403`
+  (에이전트 프록시 `connect_rejected`, "host is not allowed for this session")
+- `WebFetch`로 `www.indiehackers.com/tech` → `getaddrinfo ENOTFOUND` (허용 목록 밖
+  호스트는 DNS조차 안 풀림, 지난주와 동일 증상)
+- `WebSearch`는 정상 동작(서버사이드)하나 결과가 애그리게이터·3인칭 요약·블로그
+  재유통물뿐이고 `site:indiehackers.com` 필터도 안 먹는다 — 창업자 1인칭 원문을 단
+  하나도 열지 못했다. SKILL.md Stage 2 필수 규칙("원문 1인칭 발화만 수치로 채택")과
+  파이프라인 핵심 원칙("요약을 출처로 쓰지 마라" — caret 10배 오류 선례)을 지키려면
+  이 상태에서 후보를 만들 수 없다
+
+이월 과제(wrestle-ai·lunair는 이미 `merged`, shiftnex는 스코프 fail 확정으로 재작업
+대상 아님)도 이번에도 손대지 않았다 — 재검증에 바로 이 차단된 1차 출처 경로가
+필요하다. 신규 후보 0건.
+
+**11주 연속 100% 차단** (09-14~11-23, 허용 호스트 목록이 계속 비어 있음). 지난주
+기록대로 `update_environment`를 통한 자동 요청은 "스케줄 자동 실행엔 승인자가 없어
+거부됨" 구조적 한계가 확인돼 있어 이번 주도 재시도하지 않았다.
+
+**조치가 필요하다(반복 제안, 11회째) — 이번엔 알림을 보낸다.** 10주간 같은 문서
+기록만으로는 설정이 바뀌지 않았다. 사람이 "Run now"로 이 스케줄을 직접 띄워 환경
+허용 승인 프롬프트에 응답하거나, claude.ai 환경 설정(`Default` 환경)에서
+`indiehackers.com`·`www.indiehackers.com`·`starterstory.com`·`www.starterstory.com`·
+`x.com`·`disquiet.io`·`trustmrr.com`를 허용 호스트로 직접 추가할 것. 그 전까지 이
+스케줄은 매주 신규 후보 0건으로 자원만 쓴다 — 계속 돌릴지, 환경을 고칠지,
+비활성화할지 결정이 필요하다.
+
 ## 2026-11-16 정기 리서치 — 세션 전체 네트워크 정책으로 Stage 2/3 진행 불가 (10주 연속)
 
 **이번 실행도 후보 큐를 건드리지 않았다.** `get_environment`로 확인한 현재 환경(`Default`,
