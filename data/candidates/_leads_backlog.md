@@ -3,6 +3,35 @@
 Stage 1에서 잡혔지만 Stage 2 추출까지 못 간 리드. 다음 실행은 여기부터 시작한다.
 읽고 나면 후보 파일로 승격하거나 기각 사유를 적고 이 목록에서 제거할 것.
 
+## 2026-12-07 정기 리서치 — 세션 전체 네트워크 정책으로 Stage 2/3 진행 불가 (13주 연속)
+
+**이번 실행도 후보 큐를 건드리지 않았다.** `get_environment`로 확인한 현재 환경(`Default`,
+`network.type: limited`, `allowed_hosts: []`)이 지난주와 동일. 직접 재현:
+
+- `curl`로 `www.indiehackers.com`·`www.starterstory.com`·`x.com`·`disquiet.io`·
+  `trustmrr.com` 5개 도메인 각각 테스트 — 전부 `CONNECT tunnel failed, response 403`
+  (에이전트 프록시 `connect_rejected`, "host is not allowed for this session")
+- `WebFetch`로 `www.indiehackers.com/tech` → `getaddrinfo ENOTFOUND` (지난주와 동일 증상)
+- `ToolSearch`로 playwright/브라우저 계열 툴 재확인 — 이번 세션 종류에도 없음
+- `WebSearch`(`"vibe coded" OR "Claude Code" MRR site:indiehackers.com 2026`)는 정상
+  동작(서버사이드)하나 `site:` 필터가 안 먹고 결과가 애그리게이터·구독 전용 요약·
+  프로필 활동 피드뿐 — 창업자 1인칭 원문을 단 하나도 열지 못했다
+
+이월 과제(wrestle-ai·lunair는 이미 `merged`, shiftnex는 스코프 fail 확정으로 재작업
+대상 아님)도 이번에도 손대지 않았다. 신규 후보 0건.
+
+`update_environment`를 통한 자동 허용 요청은 2026-11-09에 "스케줄 자동 실행엔 승인자가
+없어 거부됨" 구조적 한계가 확정돼 있어 이번 주도 재시도하지 않았다 — 같은 결과를
+반복 확인하는 것은 자원 낭비다.
+
+**13주 연속 100% 차단** (09-14~12-07, 허용 호스트 목록이 계속 비어 있음). **이번 실행은
+알림을 보낸다** — 12주째 같은 기록만으로는 설정이 바뀌지 않았다. 사람이 "Run now"로
+이 스케줄을 직접 띄워 환경 허용 승인 프롬프트에 응답하거나, claude.ai 환경 설정
+(`Default` 환경)에서 `indiehackers.com`·`www.indiehackers.com`·`starterstory.com`·
+`www.starterstory.com`·`x.com`·`disquiet.io`·`trustmrr.com`를 허용 호스트로 직접
+추가할 것. **13주간 신규 후보 0건으로 자원만 썼다 — 이 스케줄을 계속 돌릴지, 환경을
+고칠지, 비활성화할지 결정이 필요하다.**
+
 ## 2026-11-30 정기 리서치 — 세션 전체 네트워크 정책으로 Stage 2/3 진행 불가 (12주 연속)
 
 **이번 실행도 후보 큐를 건드리지 않았다.** `get_environment`로 확인한 현재 환경(`Default`,
