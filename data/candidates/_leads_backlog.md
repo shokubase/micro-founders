@@ -3,6 +3,26 @@
 Stage 1에서 잡혔지만 Stage 2 추출까지 못 간 리드. 다음 실행은 여기부터 시작한다.
 읽고 나면 후보 파일로 승격하거나 기각 사유를 적고 이 목록에서 제거할 것.
 
+## 2026-12-14 정기 리서치 — 세션 전체 네트워크 정책으로 Stage 2/3 진행 불가 (14주 연속)
+
+**이번 실행도 후보 큐를 건드리지 않았다.** `get_environment` 재확인: `Default` 환경,
+`network.type: limited`, `allowed_hosts: []` — 지난주와 동일, 변경 없음. 직접 재현:
+
+- `curl`로 `www.indiehackers.com`·`www.starterstory.com`·`x.com`·`disquiet.io`·
+  `trustmrr.com` 5개 도메인 테스트 — 전부 `CONNECT tunnel failed, response 403`
+  (agent-proxy `connect_rejected`, "this session's network settings don't allow this host")
+- `WebFetch`로 `www.indiehackers.com/tech` → `getaddrinfo ENOTFOUND` (동일 증상 14주째)
+- `WebSearch`는 서버사이드라 정상 동작하나 `site:` 필터 불안정 + 결과가 애그리게이터·
+  구독 전용 요약·프로필 활동 피드뿐 — 창업자 1인칭 원문 단 하나도 열지 못함 (Stage 3
+  판정에 필수인 1차 출처 원문 확보가 구조적으로 불가능)
+
+이월 과제(wrestle-ai·lunair는 이미 `merged`, shiftnex는 스코프 fail 확정)도 이번에도
+손대지 않았다. 신규 후보 0건. `update_environment` 재시도는 전주들과 동일하게 하지
+않았다 — 스케줄 자동 실행에는 승인자가 없어 거부된다는 구조적 한계가 이미 확정됨.
+
+**14주 연속 100% 차단** (09-14~12-14, 허용 호스트 목록이 계속 비어 있음). 이번 실행도
+알림을 보낸다.
+
 ## 2026-12-07 정기 리서치 — 세션 전체 네트워크 정책으로 Stage 2/3 진행 불가 (13주 연속)
 
 **이번 실행도 후보 큐를 건드리지 않았다.** `get_environment`로 확인한 현재 환경(`Default`,
