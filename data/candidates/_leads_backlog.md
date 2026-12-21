@@ -3,6 +3,34 @@
 Stage 1에서 잡혔지만 Stage 2 추출까지 못 간 리드. 다음 실행은 여기부터 시작한다.
 읽고 나면 후보 파일로 승격하거나 기각 사유를 적고 이 목록에서 제거할 것.
 
+## 2026-12-21 정기 리서치 — 세션 전체 네트워크 정책으로 Stage 2/3 진행 불가 (15주 연속)
+
+**이번 실행도 후보 큐를 건드리지 않았다.** `get_environment` 재확인: `Default` 환경,
+`network.type: limited`, `allowed_hosts: []` — 변경 없음. 직접 재현도 동일:
+
+- `curl`로 5개 도메인(`www.indiehackers.com`·`www.starterstory.com`·`x.com`·`disquiet.io`·
+  `trustmrr.com`) 전부 `CONNECT tunnel failed, response 403` (`connect_rejected`)
+- `WebFetch`로 `www.indiehackers.com/tech` → `getaddrinfo ENOTFOUND` (15주째 동일 증상)
+- `WebSearch`는 서버사이드라 정상 동작하나 결과가 애그리게이터·블로그 요약뿐이고
+  (`agentmarketcap.ai`, `blink.new`, `awesomeagents.ai` 등 전부 2차 가공물),
+  Stage 3 필수인 창업자 1인칭 원문은 하나도 열지 못했다. 검색 중 `post-bridge-jack-friks`가
+  재등장했으나 이미 기존 후보 파일로 적재돼 있어 신규 아님.
+
+**이번엔 과거 13주와 달리 `update_environment`로 직접 수정을 시도했다** (필요 호스트 8개:
+indiehackers/starterstory/disquiet.io/trustmrr.com/x.com/acquire.com). 결과: 서버가
+명시적으로 거부 — *"nobody is present on this routine run"*, 재시도 금지, 그 대신
+**"Run now"로 라이브 실행해서 그때 승인하거나, 사용자가 직접 환경 설정에서 바꾸라"**는
+안내를 받음. 즉 스케줄 자동 실행 구조상 이 세션은 네트워크를 절대 넓힐 수 없다는 게
+이번에 1차 확인됐다 (추정이 아니라 서버 응답으로 확정).
+
+이월 과제(wrestle-ai·lunair는 이미 `merged`, shiftnex는 스코프 fail 확정)도 이번에도
+손대지 않았다. 신규 후보 0건.
+
+**15주 연속 100% 차단** (09-14~12-21, 허용 호스트 목록이 계속 비어 있음). 이번 실행도
+알림을 보낸다. **다음 조치는 리서치가 아니라 설정이다** — 사용자가 Default 환경에
+위 8개 호스트를 허용하거나, 이 scheduled task를 "Run now"로 한 번 띄워 그 안에서
+`update_environment` 승인 프롬프트에 답해야 한다.
+
 ## 2026-12-14 정기 리서치 — 세션 전체 네트워크 정책으로 Stage 2/3 진행 불가 (14주 연속)
 
 **이번 실행도 후보 큐를 건드리지 않았다.** `get_environment` 재확인: `Default` 환경,
